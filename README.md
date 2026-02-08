@@ -1,215 +1,155 @@
-# 🏗️ Ensemble Learning : Stacking 2 Niveaux vs Modèles Individuels en R
+# Ensemble Learning : Stacking 2 Niveaux vs Modeles Individuels en R
 
-## 📋 Description du Projet
+## Description du Projet
 
-Ce projet implémente et compare une architecture de **Stacking à 2 niveaux** avec des modèles individuels pour la prédiction des prix immobiliers, en utilisant le dataset **Ames Housing**.
+Ce projet implemente et compare une architecture de **Stacking a 2 niveaux** avec des modeles individuels pour la prediction des prix immobiliers, en utilisant le dataset **Ames Housing** et le langage **R**.
 
-L'objectif est de démontrer que la combinaison intelligente de modèles diversifiés (ensemble learning) surpasse les modèles utilisés individuellement, tout en analysant les compromis performance/temps d'entraînement.
-
----
-
-## 🏛️ Architecture du Stacking
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    DONNÉES D'ENTRÉE                         │
-│               (Ames Housing Dataset)                        │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-          ┌────────────┼────────────┐
-          │     NIVEAU 0 (Base)     │
-          │   5 Modèles Diversifiés │
-          ├─────────────────────────┤
-          │  🌲 Random Forest       │
-          │  📊 SVM (Radial)        │
-          │  📈 Régression Logist.  │
-          │  🎯 KNN                 │
-          │  📉 Naive Bayes         │
-          └────────────┬────────────┘
-                       │
-              Out-of-Fold Predictions
-              (Validation Croisée 5-Fold)
-                       │
-          ┌────────────┼────────────┐
-          │    NIVEAU 1 (Meta)      │
-          │   2 Meta-Modèles        │
-          ├─────────────────────────┤
-          │  🔷 Ridge Regression    │
-          │  🚀 XGBoost             │
-          └────────────┬────────────┘
-                       │
-              Prédictions Finales
-```
-
-### Pourquoi ces choix ?
-
-| Modèle | Rôle | Justification |
-|--------|------|---------------|
-| **Random Forest** | Base (Niveau 0) | Robuste, gère bien les non-linéarités, faible variance grâce au bagging |
-| **SVM** | Base (Niveau 0) | Excellent en haute dimension, frontières de décision complexes |
-| **Régression Logistique** | Base (Niveau 0) | Modèle linéaire simple → diversité avec les modèles non-linéaires |
-| **KNN** | Base (Niveau 0) | Approche instance-based, capture les patterns locaux |
-| **Naive Bayes** | Base (Niveau 0) | Hypothèse d'indépendance → très différent des autres modèles |
-| **Ridge** | Meta (Niveau 1) | Régularisation L2 empêche le sur-apprentissage sur les méta-features |
-| **XGBoost** | Meta (Niveau 1) | Peut capturer les interactions non-linéaires entre prédictions de base |
-
-### Stacking vs Blending
-
-| Aspect | Stacking (OOF) | Blending (Holdout) |
-|--------|----------------|-------------------|
-| **Méthode** | Validation croisée K-fold | Split train/validation fixe |
-| **Données utilisées** | 100% pour entraînement | ~70-80% seulement |
-| **Variance** | Plus faible (moyenne sur K folds) | Plus élevée (1 seul split) |
-| **Complexité** | Plus élevée | Plus simple |
-| **Risque overfitting** | Plus faible | Plus élevé |
+L'objectif est de demontrer que la combinaison intelligente de modeles diversifies (ensemble learning) surpasse les modeles utilises individuellement, tout en analysant les compromis performance/temps d'entrainement.
 
 ---
 
-## 📁 Structure du Projet
+## Structure du Projet
 
 ```
 ensemble_ml_Stacking/
-├── README.md                          # Ce fichier
-├── data/
-│   └── AmesHousing.csv              # Dataset Ames Housing
-├── notebooks/
-│   └── stacking_analysis.ipynb      # Notebook R principal
-├── diagrams/
-│   └── stacking_architecture.drawio # Diagramme draw.io
-└── images/
-    └── (graphiques exportés)        # Visualisations générées
+  README.md                            # Ce fichier
+  data/
+    README.md                          # Instructions pour le dataset
+  notebooks/
+    stacking_analysis.R                # Script R principal (complet, ~830 lignes)
+  diagrams/
+    stacking_architecture.drawio       # Diagramme draw.io
+  images/
+    01_price_distribution.png          # Distribution des prix de vente
+    02_top_correlations.png            # Top 15 features correlees
+    03_correlation_matrix.png          # Matrice de correlation OOF (corrplot)
+    04_correlation_heatmap.png         # Heatmap correlation (ggplot2)
+    05_oof_distributions.png           # Distributions OOF par modele
+    06_accuracy_comparison.png         # Comparaison accuracy (barplot)
+    07_roc_curves.png                  # Courbes ROC superposees
+    08_training_times.png              # Temps d'entrainement
+    09_performance_vs_time.png         # Compromis performance vs temps
+    10_multi_metric.png                # Comparaison multi-metriques
+    11_meta_features_heatmap.png       # Heatmap des meta-features
 ```
 
 ---
 
-## 📊 Dataset : Ames Housing
+## Installation et Execution
 
-- **Source** : [Ames Housing Dataset](https://www.kaggle.com/datasets/prevek18/ames-housing-dataset) (Dean De Cock, 2011)
-- **Taille** : ~2930 observations, 82 variables
-- **Cible** : `SalePrice` (prix de vente) → transformé en classification binaire (prix élevé / bas par rapport à la médiane)
-- **Pourquoi ce dataset ?** : Riche en features mixtes (numériques + catégorielles), taille suffisante pour le stacking, problème réaliste
+### Prerequis
+- **R** (>= 4.0)
 
----
-
-## 🚀 Installation & Exécution
-
-### Prérequis
-
-- **R** (≥ 4.0)
-- **IRkernel** (pour exécuter R dans Jupyter)
-- **Jupyter Notebook** / **VS Code** avec extension Jupyter
-
-### Installation des packages R
+### Installer les packages R
 
 ```r
 install.packages(c(
-  "caret", "randomForest", "e1071", "class", "naivebayes",
+  "caret", "randomForest", "e1071", "kernlab", "class", "naivebayes",
   "glmnet", "xgboost", "ggplot2", "corrplot", "reshape2",
-  "dplyr", "tidyr", "pROC", "knitr", "scales", "gridExtra",
+  "dplyr", "tidyr", "pROC", "scales", "gridExtra",
   "data.table", "AmesHousing"
 ))
 ```
 
-### Installation IRkernel (si pas déjà fait)
+### Executer le script
 
-```r
-install.packages('IRkernel')
-IRkernel::installspec()
-```
-
-### Exécution
-
-1. Cloner le dépôt :
 ```bash
 git clone https://github.com/amine-dubs/ensemble_ml_Stacking.git
 cd ensemble_ml_Stacking
+Rscript notebooks/stacking_analysis.R
 ```
 
-2. Ouvrir le notebook :
-```bash
-jupyter notebook notebooks/stacking_analysis.ipynb
-```
-Ou ouvrir dans VS Code avec l'extension Jupyter.
+Le script genere automatiquement les **11 graphiques PNG** dans le dossier `images/`.
+
+**Alternative** : Ouvrir `notebooks/stacking_analysis.R` dans RStudio ou VS Code et executer section par section.
+
+> **Note** : Le dataset est charge automatiquement via le package R `AmesHousing` - pas besoin de fichier CSV separe.
 
 ---
 
-## 📈 Résultats Attendus
+## Architecture du Stacking
 
-### Métriques de Comparaison
+### Niveau 0 - 5 modeles de base diversifies
 
-| Métrique | Description |
-|----------|-------------|
-| **Accuracy** | Taux de classification correcte |
-| **AUC-ROC** | Capacité de discrimination |
-| **F1-Score** | Équilibre précision/rappel |
-| **Temps d'entraînement** | Coût computationnel |
+| Modele | Justification |
+|--------|---------------|
+| **Random Forest** | Robuste, gere bien les non-linearites, faible variance (bagging) |
+| **SVM (Radial)** | Excellent en haute dimension, frontieres de decision complexes |
+| **Regression Logistique** | Modele lineaire simple, diversite avec les non-lineaires |
+| **KNN** | Approche instance-based, capture les patterns locaux |
+| **Naive Bayes** | Hypothese d'independance, perspective unique |
 
-### Visualisations Produites
+### Niveau 1 - 2 meta-modeles
 
-1. **Matrice de corrélation** des prédictions Niveau 0 → montre la diversité des modèles
-2. **Comparaison des performances** (barplots, radar charts)
-3. **Courbes ROC** superposées
-4. **Analyse du gain** de performance du stacking vs modèles individuels
-5. **Analyse des temps** d'entraînement (compromis performance/coût)
-6. **Heatmap** des méta-features
+| Meta-Modele | Avantages |
+|-------------|-----------|
+| **Ridge (L2)** | Simple, interpretable, regularisation empeche l'overfitting |
+| **XGBoost** | Capture les interactions non-lineaires entre predictions de base |
 
----
+### Comparaison Stacking OOF vs Blending
 
-## 🔬 Méthodologie
-
-### 1. Prétraitement
-- Imputation des valeurs manquantes (médiane/mode)
-- Encodage des variables catégorielles (one-hot)
-- Normalisation des features numériques
-- Transformation de `SalePrice` en variable binaire (classification)
-
-### 2. Validation Croisée Out-of-Fold (OOF)
-```
-Pour chaque fold k (k=1..5) :
-  1. Entraîner chaque modèle de base sur les folds ≠ k
-  2. Prédire sur le fold k → ces prédictions sont les méta-features
-  3. Prédire sur le test set → moyenner sur les K folds
-```
-
-### 3. Entraînement du Meta-Modèle
-- Les prédictions OOF du train servent de features d'entrée
-- Le meta-modèle apprend à combiner optimalement les prédictions
-- Évaluation sur le test set avec les prédictions moyennées
-
-### 4. Blending (Comparaison)
-- Split : 60% train / 20% blend / 20% test
-- Modèles de base entraînés sur train, prédictions sur blend set
-- Meta-modèle entraîné sur blend predictions, évalué sur test
+| Aspect | Stacking (OOF) | Blending (Holdout) |
+|--------|----------------|-------------------|
+| Methode | Validation croisee K-fold | Split train/validation fixe |
+| Donnees utilisees | 100% | ~75% seulement |
+| Variance | Plus faible | Plus elevee |
+| Risque overfitting | Plus faible | Plus eleve |
 
 ---
 
-## 🧠 Concepts Clés
+## Methodologie
+
+1. **Pretraitement** : Imputation mediane, one-hot encoding (dummyVars), suppression NZV, normalisation centrage-reduction, cible binaire (High/Low)
+2. **Out-of-Fold (OOF)** : Validation croisee 5-fold stratifiee pour generer les meta-features sans data leakage
+3. **Meta-modeles** : Ridge (cv.glmnet, alpha=0) et XGBoost (parametres conservateurs) entraines sur les predictions OOF
+4. **Blending** : Comparaison avec approche holdout (75/25 split du train set)
+5. **Evaluation** : Accuracy, AUC-ROC, Precision, Recall, F1-Score, temps d'entrainement
+
+---
+
+## Visualisations Produites (11 graphiques)
+
+1. Distribution des prix de vente (histogramme + mediane)
+2. Top 15 features correlees avec Sale_Price
+3. Matrice de correlation des predictions OOF (corrplot) - montre la diversite
+4. Heatmap de correlation (ggplot2) - version detaillee
+5. Distributions OOF des probabilites par modele
+6. Comparaison des accuracy (barplot : Stacking vs Individuels vs Blending)
+7. Courbes ROC superposees pour tous les modeles
+8. Temps d'entrainement par modele
+9. Compromis performance vs temps (scatter plot)
+10. Comparaison multi-metriques (Accuracy, AUC, F1 groupes)
+11. Heatmap des meta-features (predictions de base pour 50 maisons)
+
+---
+
+## Concepts Cles
 
 ### Pourquoi le Stacking fonctionne ?
-1. **Diversité** : Des modèles aux hypothèses différentes capturent des patterns complémentaires
-2. **Correction d'erreurs** : Le meta-modèle apprend à corriger les faiblesses de chaque modèle de base
-3. **Réduction de variance** : La combinaison réduit la variance globale (théorème de la sagesse des foules)
+1. **Diversite** : Des modeles aux hypotheses differentes capturent des patterns complementaires
+2. **Correction d'erreurs** : Le meta-modele apprend a corriger les faiblesses de chaque modele de base
+3. **Reduction de variance** : La combinaison reduit la variance globale
 
 ### Pourquoi la validation OOF ?
-- **Évite le data leakage** : Chaque prédiction est faite sur des données non vues pendant l'entraînement
-- **Utilise 100% des données** : Contrairement au blending qui "perd" des données pour le blend set
-- **Estimations plus stables** : Moyenne sur K folds réduit la variance
+- **Evite le data leakage** : Chaque prediction est faite sur des donnees non vues
+- **Utilise 100% des donnees** : Contrairement au blending qui perd des donnees
+- **Estimations plus stables** : Moyenne sur K folds reduit la variance
 
 ---
 
-## 👤 Auteur
-
-- **GitHub** : [amine-dubs](https://github.com/amine-dubs)
-
-## 📄 Licence
-
-Ce projet est sous licence MIT.
-
----
-
-## 📚 Références
+## References
 
 - Wolpert, D.H. (1992). *Stacked Generalization*. Neural Networks.
 - Breiman, L. (1996). *Stacked Regressions*. Machine Learning.
 - De Cock, D. (2011). *Ames, Iowa: Alternative to the Boston Housing Data*. Journal of Statistics Education.
-- Hastie, T., Tibshirani, R., & Friedman, J. (2009). *The Elements of Statistical Learning*. Springer.
+- Hastie, T., Tibshirani, R., Friedman, J. (2009). *The Elements of Statistical Learning*. Springer.
+
+---
+
+## Auteur
+
+- **GitHub** : [amine-dubs](https://github.com/amine-dubs)
+
+## Licence
+
+Ce projet est sous licence MIT.
