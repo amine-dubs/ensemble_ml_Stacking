@@ -1,0 +1,195 @@
+<mxfile host="app.diagrams.net" modified="2026-02-08T00:00:00.000Z" agent="draw.io" version="22.0.0">
+  <diagram name="Stacking Architecture" id="stacking-arch">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="1">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;font style=&quot;font-size:22px;&quot;&gt;&lt;b&gt;🏗️ Architecture Stacking 2 Niveaux&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px; color:#666;&quot;&gt;Ames Housing - Classification Prix Élevé / Bas&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="380" y="10" width="420" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Input Data -->
+        <mxCell id="data" value="&lt;b&gt;📊 Données d'Entrée&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Ames Housing Dataset&lt;br&gt;2930 obs × 82 features&lt;br&gt;Cible: SalePrice (binaire)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;shadow=1;fontSize=12;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="460" y="80" width="260" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Preprocessing -->
+        <mxCell id="preprocess" value="&lt;b&gt;⚙️ Prétraitement&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Imputation NA • One-Hot Encoding&lt;br&gt;Normalisation • Feature Selection&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="480" y="185" width="220" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow data -> preprocess -->
+        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" source="data" target="preprocess" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Train/Test Split -->
+        <mxCell id="split" value="&lt;b&gt;✂️ Split Train / Test&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;80% Train — 20% Test&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="490" y="270" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow preprocess -> split -->
+        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#666;" edge="1" source="preprocess" target="split" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== NIVEAU 0 HEADER ===== -->
+        <mxCell id="n0_header" value="&lt;font style=&quot;font-size:14px;&quot;&gt;&lt;b&gt;📦 NIVEAU 0 — Modèles de Base&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px; color:#555;&quot;&gt;Validation Croisée 5-Fold Out-of-Fold (OOF)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="380" y="340" width="420" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Level 0 background box -->
+        <mxCell id="n0_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;strokeWidth=2;dashed=1;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="110" y="385" width="960" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Random Forest -->
+        <mxCell id="rf" value="&lt;b&gt;🌲 Random Forest&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;500 arbres&lt;br&gt;Bagging + Features aléat.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#388e3c;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="395" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- SVM -->
+        <mxCell id="svm" value="&lt;b&gt;📊 SVM (Radial)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Noyau RBF&lt;br&gt;Hyperplan séparateur&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#388e3c;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="395" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Logistic Regression -->
+        <mxCell id="lr" value="&lt;b&gt;📈 Rég. Logistique&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Modèle linéaire&lt;br&gt;Diversité vs non-linéaires&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#388e3c;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="395" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- KNN -->
+        <mxCell id="knn" value="&lt;b&gt;🎯 KNN&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;k plus proches voisins&lt;br&gt;Instance-based learning&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#388e3c;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="395" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Naive Bayes -->
+        <mxCell id="nb" value="&lt;b&gt;📉 Naive Bayes&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Indépendance cond.&lt;br&gt;Très différent des autres&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c8e6c9;strokeColor=#388e3c;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="395" width="170" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows from split to each model -->
+        <mxCell id="a_rf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#388e3c;" edge="1" source="split" target="rf" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_svm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#388e3c;" edge="1" source="split" target="svm" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_lr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#388e3c;" edge="1" source="split" target="lr" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_knn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#388e3c;" edge="1" source="split" target="knn" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a_nb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#388e3c;" edge="1" source="split" target="nb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- OOF Predictions -->
+        <mxCell id="oof" value="&lt;b&gt;🔄 Prédictions Out-of-Fold&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Matrice de méta-features (N × 5)&lt;br&gt;Chaque colonne = prédictions d'un modèle de base&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9c4;strokeColor=#f9a825;shadow=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="400" y="535" width="380" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows from models to OOF -->
+        <mxCell id="b_rf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#f9a825;" edge="1" source="rf" target="oof" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_svm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#f9a825;" edge="1" source="svm" target="oof" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_lr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#f9a825;" edge="1" source="lr" target="oof" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_knn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#f9a825;" edge="1" source="knn" target="oof" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_nb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=1.5;strokeColor=#f9a825;" edge="1" source="nb" target="oof" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== NIVEAU 1 HEADER ===== -->
+        <mxCell id="n1_header" value="&lt;font style=&quot;font-size:14px;&quot;&gt;&lt;b&gt;🧠 NIVEAU 1 — Meta-Modèles&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px; color:#555;&quot;&gt;Apprend à combiner optimalement les prédictions de base&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="370" y="615" width="420" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Level 1 background box -->
+        <mxCell id="n1_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1976D2;strokeWidth=2;dashed=1;opacity=30;" vertex="1" parent="1">
+          <mxGeometry x="280" y="665" width="620" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Ridge -->
+        <mxCell id="ridge" value="&lt;b&gt;🔷 Ridge Regression&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Régularisation L2&lt;br&gt;Empêche sur-apprentissage&lt;br&gt;Combinaison linéaire&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1976d2;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="310" y="675" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- XGBoost -->
+        <mxCell id="xgb" value="&lt;b&gt;🚀 XGBoost&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;Gradient Boosting&lt;br&gt;Capture interactions&lt;br&gt;non-linéaires entre preds&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbdefb;strokeColor=#1976d2;shadow=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="670" y="675" width="200" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows from OOF to meta models -->
+        <mxCell id="c_ridge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#1976d2;" edge="1" source="oof" target="ridge" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_xgb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#1976d2;" edge="1" source="oof" target="xgb" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Final Predictions -->
+        <mxCell id="final" value="&lt;font style=&quot;font-size:14px;&quot;&gt;&lt;b&gt;🎯 Prédictions Finales&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Accuracy • AUC-ROC • F1-Score&lt;br&gt;Comparaison avec modèles individuels&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;shadow=1;fontSize=12;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="800" width="340" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows to final -->
+        <mxCell id="d_ridge" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#b85450;" edge="1" source="ridge" target="final" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_xgb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#b85450;" edge="1" source="xgb" target="final" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SIDE: OOF Explanation ===== -->
+        <mxCell id="oof_explain" value="&lt;b&gt;🔄 Processus OOF (Out-of-Fold)&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Pour chaque fold k (1..5) :&lt;br&gt;1. Train sur folds ≠ k&lt;br&gt;2. Predict sur fold k → OOF&lt;br&gt;3. Predict sur test → moyenne&lt;br&gt;&lt;br&gt;✅ Pas de data leakage&lt;br&gt;✅ 100% données utilisées&lt;br&gt;✅ Estimations stables&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;shadow=1;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="520" width="210" height="170" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SIDE: Blending Comparison ===== -->
+        <mxCell id="blend_box" value="&lt;b&gt;⚖️ Comparaison : Blending&lt;/b&gt;&lt;br&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Split: 60% / 20% / 20%&lt;br&gt;Train → Blend → Test&lt;br&gt;&lt;br&gt;⚠️ Perd 20% données&lt;br&gt;⚠️ Variance plus élevée&lt;br&gt;✅ Plus simple à implémenter&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#7B1FA2;shadow=1;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="950" y="520" width="210" height="150" as="geometry"/>
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_title" value="&lt;b&gt;Légende&lt;/b&gt;" style="text;html=1;align=left;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="770" width="80" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1" value="" style="rounded=1;fillColor=#c8e6c9;strokeColor=#388e3c;" vertex="1" parent="1">
+          <mxGeometry x="30" y="795" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1t" value="Niveau 0 (Base)" style="text;html=1;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="793" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2" value="" style="rounded=1;fillColor=#bbdefb;strokeColor=#1976d2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="815" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2t" value="Niveau 1 (Meta)" style="text;html=1;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="813" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3" value="" style="rounded=1;fillColor=#fff9c4;strokeColor=#f9a825;" vertex="1" parent="1">
+          <mxGeometry x="30" y="835" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3t" value="Méta-Features" style="text;html=1;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="833" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4" value="" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="30" y="855" width="20" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4t" value="Sortie Finale" style="text;html=1;align=left;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="55" y="853" width="100" height="20" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

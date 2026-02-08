@@ -1,0 +1,24 @@
+# R
+.Rhistory
+.RData
+.Rproj.user
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.code-workspace
+
+# Data (large files)
+*.csv
+!data/README.md
+
+# Temp
+*.tmp
+*.log
